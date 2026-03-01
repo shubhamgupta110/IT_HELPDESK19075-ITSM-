@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Dashboard</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f4f6f9;
+            text-align: center;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            width: 400px;
+            margin: 100px auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        a {
+            display: block;
+            margin: 10px 0;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 5px;
+            color: white;
+        }
+        .btn1 { background: #007bff; }
+        .btn2 { background: #28a745; }
+        .btn3 { background: #dc3545; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Welcome, {{ username }} 👋</h2>
+
+    <a href="/raise" class="btn1">Raise New Ticket</a>
+    <a href="/mytickets" class="btn2">My Tickets</a>
+    <a href="/logout" class="btn3">Logout</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Tickets</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f9;
+            padding: 40px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        table {
+            width: 90%;
+            margin: auto;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #4e73df;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f2f2f2;
+        }
+
+        .status-open {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .status-resolved {
+            color: green;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            display: block;
+            width: 200px;
+            margin: 30px auto;
+            text-align: center;
+            padding: 10px;
+            background: #4e73df;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .back-btn:hover {
+            background: #2e59d9;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>My Raised Tickets</h2>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Title</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Deadline</th>
+    </tr>
+
+    {% for t in tickets %}
+    <tr>
+        <td>{{ t[0] }}</td>
+        <td>{{ t[1] }}</td>
+        <td>{{ t[2] }}</td>
+
+        <td>
+            {% if t[3] == "Resolved" %}
+                <span class="status-resolved">{{ t[3] }}</span>
+            {% else %}
+                <span class="status-open">{{ t[3] }}</span>
+            {% endif %}
+        </td>
+
+        <td>{{ t[4] }}</td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+<a href="/dashboard" class="back-btn">Back to Dashboard</a>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Raise Ticket</title>
+</head>
+<body>
+    <h2>Raise Ticket</h2>
+
+    <form method="POST">
+        <input type="text" name="title" placeholder="Title" required><br><br>
+        <textarea name="description" placeholder="Description" required></textarea><br><br>
+
+        <select name="priority">
+            <option value="Low">Low (48 hrs)</option>
+            <option value="Medium">Medium (24 hrs)</option>
+            <option value="High">High (8 hrs)</option>
+        </select><br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <br>
+    <a href="/dashboard">Back</a>
+</body>
+</html>
